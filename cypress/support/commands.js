@@ -10,7 +10,40 @@
 //
 //
 // -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
+Cypress.Commands.add("CREATE_USER", (firstName, surName) => {
+  cy.request({
+    method: "POST",
+    url: "/",
+    body: {
+      firstName: firstName,
+      surName: surName,
+    },
+  }).then((response) => {
+    cy.log(JSON.stringify(response.body));
+    expect(response.status).to.eq(200);
+  });
+});
+
+Cypress.Commands.add("UPDATE_USER", (id, firstName, surName) => {
+  cy.request({
+    method: "PUT",
+    url: `/${id}?firstName=${firstName}&surName=${surName}`,
+  }).then((response) => {
+    cy.log(JSON.stringify(response.body));
+    expect(response.status).to.eq(200);
+  });
+});
+
+Cypress.Commands.add("DELETE_USER", (id) => {
+  cy.request({
+    method: "DELETE",
+    url: `/${id}`,
+  }).then((response) => {
+    cy.log(JSON.stringify(response.body));
+    expect(response.status).to.eq(200);
+  });
+});
+
 //
 //
 // -- This is a child command --
